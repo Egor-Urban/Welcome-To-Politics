@@ -1,0 +1,65 @@
+<!-- static/solo.html -->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Самостоятельный опрос - Welcome To Politics</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">Welcome To Politics</span>
+      <nav class="topbar-nav">
+        <a href="/"><span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>Главная</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel room-header-bar">
+      <div>
+        <h1>Индивидуальный опрос</h1>
+        <p class="muted" style="margin-bottom:0;">Результат сохранится только в вашей анонимной сессии</p>
+      </div>
+      <div class="row">
+        <button type="button" id="btn-exit-solo">Выйти из опроса</button>
+      </div>
+    </section>
+
+    <section id="quiz-section" class="panel quiz-panel">
+      <div class="quiz-privacy-notice">
+        Опрос анонимен: ваши данные обезличены и никуда не передаются. Сайт хранит минимальное количество информации, прохождение полностью безопасно.
+      </div>
+      <div class="panel-header">
+        <div class="quiz-progress" id="quiz-progress">Загрузка вопросов...</div>
+        <p class="muted" id="quiz-category" style="margin-bottom:0;"></p>
+      </div>
+      <div class="quiz-question-box">
+        <p class="quiz-question" id="quiz-question"></p>
+        <p class="muted hidden" id="quiz-note"></p>
+      </div>
+      <div class="quiz-answers" id="quiz-answers"></div>
+      <div class="row">
+        <button type="button" id="btn-quiz-prev">Назад</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>v.1.4.3 - Developer: Egor Urban</span>
+      <a href="/terms/privacy-policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+      <span>All data is anonymous and depersonalized</span>
+    </div>
+  </footer>
+
+  <script src="/static/modal.js"></script>
+  <script src="/static/cookie_notice.js"></script>
+  <script src="/static/solo.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!-- static/index.html -->
+ 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome To Politics</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">Welcome To Politics</span>
+    </div>
+  </header>
+
+  <main class="home-layout">
+    <aside class="home-sidebar">
+      <div class="panel-header">
+        <h2>Мои комнаты</h2>
+      </div>
+      <p id="rooms-loading" class="muted">Загрузка...</p>
+      <ul id="rooms-list" class="room-list"></ul>
+    </aside>
+
+    <section class="home-logo home-logo-box">
+      <img src="/logo.svg" alt="Welcome To Politics" id="home-logo-img" class="home-logo-img">
+      <p class="home-logo-caption">Welcome To Politics v.1.4.3</p>
+    </section>
+
+    <div class="home-actions">
+      <div class="home-actions-inner">
+        <section class="home-action-col">
+          <h2>Создать комнату</h2>
+          <form id="create-room-form" class="stack-form">
+            <input type="text" id="room-title" placeholder="Название комнаты" maxlength="120">
+            <button type="submit" class="btn-topbar">Создать комнату</button>
+          </form>
+        </section>
+
+        <section class="home-action-col">
+          <h2>Войти по коду</h2>
+          <form id="join-room-form" class="stack-form">
+            <input type="text" id="join-room-id" placeholder="Код комнаты или ссылка" maxlength="64">
+            <div class="row">
+              <button type="submit" style="flex:1 1 auto;">Войти в комнату</button>
+              <button type="button" id="btn-open-qr" class="mobile-only-btn" title="Сканировать QR-код" aria-label="Сканировать QR-код">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">photo_camera</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div id="solo-cta-box" class="solo-cta-wrap hidden">
+          <button type="button" id="btn-solo-start" class="btn-salad solo-cta-btn">Пройти самостоятельно</button>
+        </div>
+      </div>
+
+      <section id="solo-result-panel" class="solo-panel hidden">
+        <div class="panel-header">
+          <h2>Ваш индивидуальный результат</h2>
+        </div>
+        <div class="compass-wrap" id="solo-compass-container"></div>
+        <p class="result-quadrant" id="solo-quadrant-name"></p>
+        <p class="muted" id="solo-quadrant-desc"></p>
+        <hr>
+        <div id="solo-axes-summary"></div>
+        <p class="muted" id="solo-answered-summary"></p>
+        <div class="row">
+          <button type="button" id="btn-solo-retake" class="btn-salad">Перепройти</button>
+          <button type="button" id="btn-solo-delete" class="danger">Удалить</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="qr-modal" class="qr-modal-backdrop hidden">
+    <div class="qr-modal-box">
+      <button type="button" id="btn-close-qr" class="qr-close-btn" aria-label="Закрыть">×</button>
+      <div id="qr-viewfinder" class="qr-viewfinder">
+        <video id="qr-video" class="qr-video" playsinline muted></video>
+        <div class="qr-frame"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>v.1.4.3 - Developer: Egor Urban</span>
+      <a href="/terms/privacy-policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+      <span>All data is anonymous and depersonalized</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
+  <script src="/static/compass.js"></script>
+  <script src="/static/modal.js"></script>
+  <script src="/static/cookie_notice.js"></script>
+  <script src="/static/index.js"></script>
+</body>
+</html>
